@@ -79,8 +79,8 @@ original <- tibble(
 ## Project links
 
 - **Original paper:** Pardos, Z. A., & Bhandari, S. (2024). ChatGPT-generated help produces learning gains equivalent to human tutor-authored help on mathematics skills. *PLOS ONE, 19*(5), e0304013. <https://doi.org/10.1371/journal.pone.0304013>
-- **Preregistration phase 1:** [OSF registration](https://osf.io/gzysw) *(registered 2026-10-31 before final data collection)*
-- **Preregistration phase 2:** [OSF registration](https://osf.io/kv2at) (registered 2026-11-24 before final data collection)
+- **Preregistration phase 1:** [OSF registration](https://osf.io/gzysw) please open in a new tab in order to view it.*(registered 2026-10-31 before final data collection)*
+- **Preregistration phase 2:** [OSF registration](https://osf.io/kv2at) please open in a new tab in order to view it.(registered 2026-11-24 before final data collection)
 - **Live experiment:** [Live Experiment](https://psych251.github.io/pardos2024/){.uri} please use incognito window. (take the study exactly as participants did)
 - **Repository:** <https://github.com/psych251/pardos2024> (experiment code, data, and this report)
 :::
