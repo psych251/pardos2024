@@ -79,8 +79,9 @@ original <- tibble(
 ## Project links
 
 - **Original paper:** Pardos, Z. A., & Bhandari, S. (2024). ChatGPT-generated help produces learning gains equivalent to human tutor-authored help on mathematics skills. *PLOS ONE, 19*(5), e0304013. <https://doi.org/10.1371/journal.pone.0304013>
-- **Preregistration:** [OSF registration](https://osf.io/XXXXX) *(registered YYYY-MM-DD, before final data collection)*
-- **Live experiment:** <https://psych251.github.io/pardos2024/> (take the study exactly as participants did)
+- **Preregistration phase 1:** [OSF registration](https://osf.io/gzysw) *(registered 2026-10-31 before final data collection)*
+- **Preregistration phase 2:** [OSF registration](https://osf.io/kv2at) (registered 2026-11-24 before final data collection)
+- **Live experiment:** [Live Experiment](https://psych251.github.io/pardos2024/){.uri} please use incognito window. (take the study exactly as participants did)
 - **Repository:** <https://github.com/psych251/pardos2024> (experiment code, data, and this report)
 :::
 
@@ -94,8 +95,6 @@ original <- tibble(
 | Claude (claude-opus-5.5)      | Built the experiment in `tutor/`: forked the authors' OATutor study platform, restricted it to the Statistics lesson, standardized pre/post item 3 across conditions, fixed a typo in practice item 3, added the course consent, debrief, device check, Prolific handling, and saving through the template's DataSaver. Wrote the analysis code chunks in this report (no text). | I looked through the code and checked with the original data to ensure that the Claude did not make any mistakes. I also ran the experiment a few times myself to ensure that all parts ran smoothly and to catch bugs, which I then communicated to Claude and made sure they were fixed and reran the experiment to ensure. |
 +-------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Claude Chat (Claude Opus 5.5) | Drafted the analysis code                                                                                                                                                                                                                                                                                                                                                        | Checked the analysis code and got feedback from class TA, and made adjustments for how another analysis I could do would be better for this project.                                                                                                                                                                          |
-+-------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| *e.g., ChatGPT*               | *Comments on my draft of the Introduction (no text generated)*                                                                                                                                                                                                                                                                                                                   | *Decided which comments to act on and made every change myself; checked any factual claim against the source*                                                                                                                                                                                                                 |
 +-------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 I wrote all of the text in this report myself. AI tools were not used to write, rewrite or paraphrase it, and were not used to generate, alter, or impute any participant data. I take full responsibility for the content of this report, including any errors introduced by AI tools.
@@ -595,6 +594,8 @@ Additionally, the methods specified that participants' departures from the study
 
 ### Data preparation
 
+I processed the exported data using R and combined records from participants who reloaded the experiment using their session identifiers. I excluded preview sessions and participants who did not consent or complete all experimental items. Pre-test and post-test scores were calculated as the percentage of the three items answered correctly on the first submission. I then calculated each participant's learning gain by subtracting their pre-test score from their post-test score.
+
 ### Confirmatory analysis
 
 ```{r}
@@ -623,6 +624,8 @@ if (enough_for_tests) {
           paste(names(table(keep$condition)), table(keep$condition), sep = " = ", collapse = ", "), ").")
 }
 ```
+
+Participants in all three conditions demonstrated positive average learning gains. The Control condition had the largest average learning gain of 9.9 percentage points, followed by the ChatGPT condition at 5.8 and the Human Tutor condition at 1.8. The estimated difference in learning gains between the ChatGPT and Control conditions was −4.1 percentage points (95% CI \[−19.5, 11.3\], p = .60). My prediction was wrong participants in the ChatGPT condition did not demonstrate significantly greater learning gains than those in the Control condition.
 
 ### Replication assessment
 
@@ -661,30 +664,6 @@ if (!is.null(rep)) {
 }
 ```
 
-::: {.callout-tip icon="false"}
-## Guidance: show the original next to your replication
-
-**Every report should have a figure that puts the original finding and your replication side by side.** It is the single most informative thing in a replication report: a reader can see at a glance whether the effect came back, and how its size compares. Make it however you can, in roughly this order of preference:
-
-1.  **Replot both from numbers.** Enter the original's summary statistics (means or proportions, with SDs, SEs or CIs, and Ns) in the original-study chunk at the top of this file, and plot them on the same axes as yours. That is what the demo figure below does.
-
-2.  **Replot the original from its data**, if the authors shared it or it is in an open repository, using exactly the same plotting code as for your own data.
-
-3.  **Show the original figure as an image** next to yours if neither is possible. Save a screenshot of it, for example as `writeup/images/original-figure.png`, and lay the two out in columns:
-
-    ```` markdown
-    ::: {layout-ncol=2}
-    ![Original: Tversky & Kahneman (1981), Figure 1](images/original-figure.png)
-
-    ```{{r}}
-    # your replication plot here
-    ```
-    :::
-    ````
-
-Whichever you choose, use the same measure, scale, condition order and error-bar meaning for both panels, label which is which, and cite the source of the original values or figure in the caption. If the original reported no variability, say so rather than leaving it out silently.
-:::
-
 ```{r}
 #| label: fig-comparison
 #| eval: !expr have_data
@@ -695,12 +674,6 @@ comparison_plot(Original = original_gain_summary(), `Phase 1: replication` = gai
 ```
 
 ### Exploratory analyses
-
-::: {.callout-tip icon="false"}
-## Guidance
-
-Any follow-up analyses (optional). Label them clearly as exploratory: they were not planned, so they generate hypotheses rather than test them.
-:::
 
 ```{r}
 #| label: exploratory-original-tests
@@ -799,25 +772,21 @@ In addition participants did not consistently use the available instructional su
 
 The original study used an older LLM model, ChatGPT 3.5. Introducing a new Gemini 2026 model, will help to see hints with explanations generated by a newer model compared to older model (GPT 3.5) and how perhaps on demand and tailored help may help participants to learn the material better.
 
+A Phase 2 pilot was conducted to check the study's functionality, timing, and data collection before the main experiment. Five sessions were recorded, including two complete sessions (one Gemini and one Human tutor), one successful screen-out, one incomplete session that occurred before the screening code was implemented, and one link-only visit. The two complete sessions lasted 11.5 and 16 minutes from pre-test to post-test, with 7.7 and 9.2 minutes spent on practice, respectively.
+
 ## Changes from Phase 1
 
-::: {.callout-tip icon="false"}
-## Guidance
-
-Every change from the Phase 1 experiment, one per row, each tagged with a category: Measurement, Trials, Design, Checks, Instructions, Sample, Added condition (scientific track only), or Exploratory measure (end of study only). If it is not in this table, it does not change: same materials, wording, procedure, exclusion rule and analysis. The rows below are examples for the demo; replace them with yours.
-:::
-
-+-----------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------+
-| \#        | Category                                | Phase 1                                                                                                         | Phase 2                                                                                                                                                     | Why                                                                                          |
-+===========+=========================================+=================================================================================================================+=============================================================================================================================================================+==============================================================================================+
-| 1         | Sample                                  | 69 participants across three conditions (27 Control, 19 Human Tutor, 23 ChatGPT).                               | Recruit at least 70 participants, randomized across the three conditions (control, human, and Gemini).                                                      | Keep the study feasible within available time and resources.                                 |
-+-----------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------+
-| 2         | Check                                   | Participants could participate regardless of previous statistics coursework; 64% had taken a statistics course. | 1)Recruit participants who have not previously completed a statistics course. 2)Require participants to open at least one hint before revealing the answer. | Reduce prior knowledge and potential ceiling effects.                                        |
-|           |                                         |                                                                                                                 |                                                                                                                                                             |                                                                                              |
-|           |                                         |                                                                                                                 |                                                                                                                                                             | As well as to increase exposure to instructional explanations.                               |
-+-----------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------+
-| 3         | Added condition (scientific track only) | Three conditions: Control, Human Tutor, and ChatGPT 3.5.                                                        | Replace GPT3.5 with a newer Gemini model help for participants for the same five practice problems.                                                         | Examine whether a newer AI model produces more effective instructional support than GPT-3.5. |
-+-----------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------+
++----------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| \#       | Category                                | Phase 1                                                                                                         | Phase 2                                                                                                                                                     | Why                                                                                                                                                                                                               |
++==========+=========================================+=================================================================================================================+=============================================================================================================================================================+===================================================================================================================================================================================================================+
+| 1        | Check                                   | Participants could participate regardless of previous statistics coursework; 64% had taken a statistics course. | 1)Recruit participants who have not previously completed a statistics course. 2)Require participants to open at least one hint before revealing the answer. | Reduce prior knowledge and potential ceiling effects.                                                                                                                                                             |
+|          |                                         |                                                                                                                 |                                                                                                                                                             |                                                                                                                                                                                                                   |
+|          |                                         |                                                                                                                 |                                                                                                                                                             | As well as to increase exposure to instructional explanations.                                                                                                                                                    |
++----------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 2        | Added condition (scientific track only) | Three conditions: Control, Human Tutor, and ChatGPT 3.5.                                                        | Replace GPT3.5 with a newer Gemini model help for participants for the same five practice problems.                                                         | Examine whether a newer AI model produces more effective instructional support than GPT-3.5.                                                                                                                      |
++----------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 3        | Questions                               | 3 pretest questions, 3 post-test questions                                                                      | 6 pretest questions, 6 post-test questions, the questions are from the same source the authors used but harder questions chosen.                            | Increasing from 3 to 6 harder, typed-number questions reduces ceiling effects, makes scores more precise, minimizes guessing, and improves the ability to detect learning gains with a small sample of 69 people. |
++----------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Everything not listed above is identical to Phase 1.
 
@@ -832,7 +801,7 @@ Given the limited sample size, the results will provide evidence about whether G
 ```{r}
 #| label: phase2-power
 #| eval: true
-phase2_n_per_group <- 23   # planned analysed participants per condition in Phase 2 (70 total / 3 conditions)
+phase2_n_per_group <- 22   # planned analysed participants per condition in Phase 2 (69 total / 3 conditions)
 
 p1 <- if (have_data) key_effect(phase1$keep)
 sd_basis <- if (have_data && nrow(phase1$keep) > 2) {
@@ -862,6 +831,10 @@ The primary analysis will examine whether Gemini-generated hints improve learnin
 Participants must consent and complete all assessment and practice items. Exploratory analyses will examine hint use and time spent on practice problems. I will not pool data across phases because the AI model and procedures differ, but I may compare the results descriptively as an exploratory analysis.
 
 The exclusion criteria will remain unchanged from Phase 1, however I will require participants to open at least 1 hint and to be of a no statistics background. If they have a statistics background, they will be excluded.
+
+## Methods addendum
+
+A total of 185 participants consented to participate in Phase 2. From these particiapants 101 were screened out because they reported previously taking a statistics course. Of the remaining 84 eligible participants, 69 completed all pre-test, practice, and post-test items. The final sample consisted of 25 participants in the Control condition, 24 in the Human Tutor condition, and 20 in the Gemini condition. As in Phase 1, I excluded pilot data and preview sessions from the main analysis. The primary analysis was conducted using linear regression, with learning gain as the outcome and experimental condition as the predictor.
 
 ## Results
 
@@ -895,6 +868,117 @@ if (!is.null(p2_stats)) {
 ```
 
 ```{r}
+#| label: phase2-data
+#| eval: !expr have_phase2
+# Phase 2, loaded and excluded by read_phase() under Key statistics (same rule as Phase 1).
+# Objects are prefixed p2_ so the Phase 1 objects above are left unchanged.
+p2_participants <- phase2$participants   # consented, not screened out
+p2_trials       <- phase2$trials
+p2_errors       <- phase2$errors
+p2_complete     <- phase2$complete
+p2_keep         <- phase2$keep
+p2_ai           <- "Gemini"
+```
+
+```{r}
+#| label: phase2-funnel
+#| eval: !expr have_phase2
+# Everyone who consented, including those screened out by the statistics-course question.
+# Condition is assigned when the page loads, so screened-out participants also have one.
+p2_consented <- p2_trials |>
+  filter(!is.na(session_key)) |>
+  group_by(session_key) |>
+  summarise(condition_code = first(na.omit(condition)),
+            is_preview = any(is_preview %in% TRUE),
+            consented = any(task == "consent" & toupper(consented) == "TRUE"),
+            screened_out = any(task == "screened_out"),
+            .groups = "drop") |>
+  filter(consented, !is_preview) |>
+  mutate(condition = factor(condition_labels_phase2[condition_code], levels = condition_labels_phase2))
+
+p2_funnel_levels <- c("Consented", "Screened out (prior statistics course)",
+                      "Eligible (no prior statistics course)", "Completed all items",
+                      "Passed exclusion criteria")
+bind_rows(
+  p2_consented    |> mutate(step = "Consented"),
+  p2_consented    |> filter(screened_out) |> mutate(step = "Screened out (prior statistics course)"),
+  p2_participants |> mutate(step = "Eligible (no prior statistics course)"),
+  p2_complete     |> mutate(step = "Completed all items"),
+  p2_keep         |> mutate(step = "Passed exclusion criteria")
+) |>
+  mutate(step = factor(step, levels = p2_funnel_levels)) |>
+  count(step, condition, .drop = FALSE) |>
+  pivot_wider(names_from = condition, values_from = n, values_fill = 0) |>
+  mutate(Total = rowSums(across(-step))) |>
+  rename(Step = step) |>
+  knitr::kable(caption = "Phase 2: participants at each step, by condition.")
+```
+
+```{r}
+#| label: phase2-sample-text
+#| eval: !expr have_phase2
+#| echo: false
+#| results: asis
+cat(sprintf("Phase 2: of %d participants who consented, %d were screened out for having taken a statistics course. Of the %d eligible participants, %d completed every pre-test, practice and post-test item and %d met the exclusion criteria.",
+            nrow(p2_consented), phase2$n_screened_out, nrow(p2_participants), nrow(p2_complete), nrow(p2_keep)))
+if (phase2$n_declined > 0) cat(sprintf(" %d declined consent.", phase2$n_declined))
+if (phase2$n_unsupported > 0) cat(sprintf(" %d visit(s) from phones or tablets were turned away before consent.", phase2$n_unsupported))
+if (phase2$n_preview > 0) cat(sprintf(" %d preview session(s) without a Prolific id were not counted.", phase2$n_preview))
+p2_reloads <- sum(p2_keep$n_page_loads > 1)
+if (p2_reloads > 0) cat(sprintf(" %d analysed participant(s) reloaded the page during the study; their records were joined.", p2_reloads))
+if (nrow(p2_keep) == 0) cat(" No participants remain for analysis yet, so the results below are empty.")
+cat("\n")
+```
+
+```{r}
+#| label: phase2-demographics
+#| eval: !expr have_phase2
+# The same background questions as Phase 1, analysed Phase 2 sample.
+p2_keep_ids <- p2_keep$session_key
+phase2$answers |>
+  filter(study_phase == "intro", session_key %in% p2_keep_ids) |>
+  mutate(question = recode(sub(".*IntroStats([0-9]).*", "\\1", problemID),
+                           `1` = "Age group", `2` = "Taken a statistics course",
+                           `3` = "Taken college math courses"),
+         answer = gsub("\\$\\$", "", input)) |>
+  count(question, answer) |>
+  group_by(question) |>
+  mutate(percent = sprintf("%.0f%%", 100 * n / sum(n))) |>
+  ungroup() |>
+  rename(Question = question, Answer = answer, N = n, Percent = percent) |>
+  knitr::kable(caption = "Phase 2: background questions, analysed sample.")
+```
+
+```{r}
+#| label: phase2-descriptives
+#| eval: !expr have_phase2
+p2_enough_for_tests <- n_distinct(p2_keep$condition) == 3 && all(table(p2_keep$condition) >= 2)
+p2_keep |>
+  group_by(Condition = condition, .drop = FALSE) |>
+  summarise(N = n(), `Pre-test` = sprintf("%.1f%%", mean(pre)), `Post-test` = sprintf("%.1f%%", mean(post)),
+            Gain = sprintf("%+.1f", mean(gain)), `SD gain` = sprintf("%.1f", sd(gain)), .groups = "drop") |>
+  knitr::kable(caption = "Phase 2 scores by condition: percentage of the six test items correct, analysed sample.")
+```
+
+```{r}
+#| label: phase2-confirmatory
+#| eval: !expr have_phase2
+if (p2_enough_for_tests) {
+  # Primary model: learning gain on condition, Control as the reference group.
+  p2_fit <- lm(gain ~ condition, data = p2_keep |> mutate(condition = relevel(condition, "Control")))
+  print(summary(p2_fit))
+  print(confint(p2_fit))
+  # Key comparison (Gemini − Control), as reported in Key statistics.
+  print(key_effect(p2_keep, ai = p2_ai))
+} else {
+  message("Phase 2 confirmatory analysis not run yet: it needs at least two analysed participants in each of the three conditions (currently ",
+          paste(names(table(p2_keep$condition)), table(p2_keep$condition), sep = " = ", collapse = ", "), ").")
+}
+```
+
+The Control condition had an average learning gain of 6.0 percentage points, the Human Tutor condition at 5.6 and the Gemini condition at 5.0. The estimated difference in learning gains between the Gemini and Control conditions was −1.0 percentage point (95% CI \[−13.6, 11.6\], p = .875). Here my prediction was wrong as participants receiving Gemini-generated hints did not have significantly greater learning gains than participants in the Control condition.
+
+```{r}
 #| label: fig-phase2
 #| eval: !expr have_phase2
 #| fig-cap: "Mean learning gain in each condition: original study, Phase 1 replication, and Phase 2 extension. Error bars are 95% confidence intervals."
@@ -905,20 +989,194 @@ comparison_plot(Original = original_gain_summary(),
                 `Phase 2: extension` = gain_summary(phase2$keep))
 ```
 
+```{r}
+#| label: phase2-exploratory-original-tests
+#| eval: !expr have_phase2
+# Exploratory, as in Phase 1: the original paper's Kruskal-Wallis on gains across conditions,
+# then Dunn's pairwise tests (unadjusted, as in the paper, and Holm-adjusted).
+p2_enough_for_ranks <- n_distinct(p2_keep$condition) == 3 && all(table(p2_keep$condition) >= 3)
+if (p2_enough_for_ranks) {
+  print(kruskal.test(gain ~ condition, data = p2_keep))
+  local({
+    r <- rank(p2_keep$gain); N <- length(r)
+    ties <- table(p2_keep$gain); tie_term <- sum(ties^3 - ties) / (12 * (N - 1))
+    mean_rank <- tapply(r, p2_keep$condition, mean); n_c <- table(p2_keep$condition)
+    pairs <- list(c("Control", p2_ai), c("Control", "Human tutor"), c("Human tutor", p2_ai))
+    map_dfr(pairs, function(pr) {
+      z <- (mean_rank[[pr[2]]] - mean_rank[[pr[1]]]) /
+        sqrt((N * (N + 1) / 12 - tie_term) * (1 / n_c[[pr[1]]] + 1 / n_c[[pr[2]]]))
+      tibble(Comparison = paste(pr[2], "vs", pr[1]), z = round(z, 2), p = 2 * pnorm(-abs(z)))
+    }) |>
+      mutate(`p (Holm)` = p.adjust(p, "holm"),
+             across(c(p, `p (Holm)`), ~ format.pval(.x, digits = 2, eps = 0.001))) |>
+      knitr::kable(caption = "Phase 2, exploratory: Dunn's tests on learning gains (the original study's post hoc test). Positive z: the first condition's gains rank higher.")
+  })
+} else {
+  message("Phase 2 rank-based tests not run yet: they need at least three analysed participants per condition.")
+}
+```
+
+```{r}
+#| label: phase2-exploratory-prepost
+#| eval: !expr have_phase2
+# Within each condition, pre-test vs. post-test (paired Wilcoxon, and Kruskal-Wallis as in the original).
+if (p2_enough_for_ranks) {
+  p2_keep |>
+    group_by(Condition = condition) |>
+    summarise(N = n(),
+              `Pre-test` = sprintf("%.1f%%", mean(pre)), `Post-test` = sprintf("%.1f%%", mean(post)),
+              `p (Wilcoxon, paired)` = if (any(post != pre)) wilcox.test(post, pre, paired = TRUE, exact = FALSE)$p.value else NA_real_,
+              `p (Kruskal-Wallis, as original)` = kruskal.test(list(pre, post))$p.value,
+              .groups = "drop") |>
+    mutate(across(starts_with("p "), ~ format.pval(.x, digits = 2, eps = 0.001))) |>
+    knitr::kable(caption = "Phase 2, exploratory: pre-test vs. post-test within each condition.")
+}
+```
+
+```{r}
+#| label: phase2-exploratory-process
+#| eval: !expr have_phase2
+# Time on task and help used during practice.
+p2_keep |>
+  group_by(Condition = condition, .drop = FALSE) |>
+  summarise(N = n(),
+            `Minutes, pre-test to post-test` = round(median(minutes, na.rm = TRUE), 1),
+            `Practice minutes` = round(median(practice_minutes, na.rm = TRUE), 1),
+            `Practice attempts` = round(mean(practice_attempts), 1),
+            `Items with authored help opened (of 5)` = round(mean(items_authored_help), 1),
+            `Items with answer revealed (of 5)` = round(mean(items_answer_revealed), 1),
+            `Opened no help at all (n)` = sum(items_authored_help == 0 & items_answer_revealed == 0),
+            .groups = "drop") |>
+  knitr::kable(caption = "Phase 2, exploratory: time (medians) and help use during practice (means; last column a count). The Control condition has no authored help; its only help is the answer.")
+```
+
+```{r}
+#| label: phase2-data-quality
+#| eval: !expr have_phase2
+# Browser errors (errors.csv) and app crash logs (site_log rows in trials.csv; in Phase 1 these
+# were not in errors.csv).
+p2_site_logs <- p2_trials |> filter(task == "site_log")
+if (nrow(p2_errors) > 0) {
+  p2_errors |> select(any_of(c("at", "trial_index", "message"))) |> head(20) |>
+    knitr::kable(caption = "Phase 2: JavaScript errors reported from participants' browsers.")
+} else {
+  message("Phase 2: no errors were reported from participants' browsers.")
+}
+if (nrow(p2_site_logs) > 0) {
+  message(sprintf("Phase 2: %d app error log rows from %d session(s).",
+                  nrow(p2_site_logs), n_distinct(p2_site_logs$session_key)))
+} else {
+  message("Phase 2: no app error logs (site_log rows).")
+}
+```
+
+```{r}
+#| label: phase-comparison-scores
+#| eval: !expr have_phase2
+# Exploratory and descriptive only: the phases are not pooled. The original and Phase 1 used
+# three test items; Phase 2 used six harder ones, so score levels are not directly comparable.
+score_summary <- function(keep, study) {
+  keep |>
+    group_by(condition) |>
+    # ceiling first: summarise() evaluates in order, so a later `pre` would be the mean.
+    summarise(ceiling = mean(pre == 100), N = n(), pre = mean(pre), post = mean(post),
+              gain_mean = mean(gain), gain_sd = sd(gain), .groups = "drop") |>
+    mutate(Study = study, condition = as.character(condition))
+}
+bind_rows(
+  original |> transmute(Study = "Original", condition, N = n, pre, post, gain_mean = gain,
+                        gain_sd = sd_gain, ceiling = NA_real_),
+  if (have_data) score_summary(phase1$keep, "Phase 1: replication"),
+  score_summary(p2_keep, "Phase 2: extension")
+) |>
+  transmute(Study, Condition = condition, N,
+            `Pre-test` = sprintf("%.1f%%", pre), `Post-test` = sprintf("%.1f%%", post),
+            Gain = sprintf("%+.1f", gain_mean), `SD gain` = sprintf("%.1f", gain_sd),
+            `Pre-test at 100%` = ifelse(is.na(ceiling), "", sprintf("%.0f%%", 100 * ceiling))) |>
+  knitr::kable(caption = "Exploratory: scores by study and condition. The original (Pardos & Bhandari, 2024, Table 2) and Phase 1 used three test items; Phase 2 used six. The original's share at 100% is not reported in Table 2.")
+```
+
+```{r}
+#| label: phase-comparison-effects
+#| eval: !expr have_phase2
+# Key comparison in each study, with the width of its 95% CI (the precision of the estimate).
+# For Phase 2, the planned half-width comes from the phase2-power chunk.
+effect_row <- function(r, study, ai, planned = NA_real_) {
+  if (is.null(r)) return(NULL)
+  r |> mutate(Study = study, `AI hints` = ai, planned = planned)
+}
+bind_rows(
+  effect_row(original_effect(), "Original", "ChatGPT 3.5"),
+  if (have_data) effect_row(key_effect(phase1$keep), "Phase 1: replication", "ChatGPT 3.5"),
+  effect_row(key_effect(p2_keep, ai = p2_ai), "Phase 2: extension", "Gemini",
+             planned = qt(0.975, 2 * phase2_n_per_group - 2) * sd_basis * sqrt(2 / phase2_n_per_group))
+) |>
+  transmute(Study, `AI hints`, N,
+            `Effect (AI hints − Control)` = sprintf("%.1f points", estimate),
+            `95% CI` = sprintf("[%.1f, %.1f]", ci_low, ci_high),
+            `CI half-width` = sprintf("±%.1f", (ci_high - ci_low) / 2),
+            `Planned half-width` = ifelse(is.na(planned), "", sprintf("±%.1f", planned)),
+            p = map_chr(p, ~ format.pval(.x, digits = 2, eps = 0.001))) |>
+  knitr::kable(caption = "Exploratory: the AI-hints minus Control difference in mean learning gain in each study, in percentage points. Original: Welch t-test on the two conditions. Phases 1 and 2: regression of gain on condition (all three conditions, Control as reference).")
+```
+
+```{r}
+#| label: fig-phase-prepost
+#| eval: !expr have_phase2
+#| fig-cap: "Pre-test and post-test scores by condition in the original study, Phase 1 and Phase 2. Large points: means with 95% confidence intervals. Small points: individual participants (jittered sideways). The original study's means are from its Table 2, without intervals or participant scores. The original and Phase 1 used three test items; Phase 2 used six."
+#| fig-width: 9
+#| fig-height: 4.5
+study_levels <- c("Original", "Phase 1: replication", "Phase 2: extension")
+tidy_scores <- function(d) {
+  d |> mutate(Study = factor(Study, levels = study_levels),
+              condition = factor(condition, levels = unique(c(condition_labels, condition_labels_phase2))),
+              test = factor(test, levels = c("pre", "post"), labels = c("Pre-test", "Post-test")))
+}
+long_scores <- function(keep, study) {
+  keep |> transmute(condition = as.character(condition), pre, post) |>
+    pivot_longer(c(pre, post), names_to = "test", values_to = "score") |> mutate(Study = study)
+}
+individual <- bind_rows(if (have_data) long_scores(phase1$keep, "Phase 1: replication"),
+                        long_scores(p2_keep, "Phase 2: extension"))
+score_means <- bind_rows(
+  original |> select(condition, pre, post) |>
+    pivot_longer(c(pre, post), names_to = "test", values_to = "score_mean") |>
+    mutate(Study = "Original", low = NA_real_, high = NA_real_),
+  individual |>
+    group_by(Study, condition, test) |>
+    summarise(n = n(), score_mean = mean(score), se = sd(score) / sqrt(n()), .groups = "drop") |>
+    mutate(low = score_mean - qt(0.975, pmax(n - 1, 1)) * se,
+           high = score_mean + qt(0.975, pmax(n - 1, 1)) * se)
+) |> tidy_scores()
+individual <- tidy_scores(individual)
+
+test_colours <- c(`Pre-test` = "#84b9f3", `Post-test` = "#1b64be")
+test_shapes  <- c(`Pre-test` = 21, `Post-test` = 19)
+ggplot(score_means, aes(x = condition, y = score_mean, colour = test, shape = test)) +
+  geom_point(data = individual, aes(y = score),
+             position = position_jitterdodge(jitter.width = 0.25, jitter.height = 0, dodge.width = 0.6, seed = 251),
+             size = 1.3, alpha = 0.55, fill = "white") +
+  geom_errorbar(aes(ymin = low, ymax = high), position = position_dodge(width = 0.6),
+                width = 0, linewidth = 0.9, na.rm = TRUE) +
+  geom_point(position = position_dodge(width = 0.6), size = 3.2, stroke = 1.3, fill = "white") +
+  facet_wrap(~ Study, scales = "free_x") +
+  scale_colour_manual(values = test_colours) +
+  scale_shape_manual(values = test_shapes) +
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 25)) +
+  labs(x = NULL, y = "Test score (% correct)", colour = NULL, shape = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top", panel.grid.major.x = element_blank(),
+        strip.text = element_text(face = "bold"))
+```
+
 ## Discussion
 
-::: {.callout-tip icon="false"}
-## Guidance
+As shown in the Key statistics table and the comparison study, the original study found a learning advantage of 26.4 percentage points (PP) for the ChatGPT condition relative to the Control condition. In my Phase 1 we can see that I produced an estimated effect of −4.1 PP, and my Phase 2 produced an estimated effect of −1.0 PP. We can see that neither phase replicated the original finding. What I did not expect is that Phase 2 produced a more precise estimate, with the 95% confidence interval half-width decreasing from 15.4 to 12.6 percentage points, despite having the same total sample size.
 
-Compare Phase 2 with Phase 1 and with the original, using the Key statistics table and the figure above. Did the precision improve as you expected? For a rescue, did addressing the plausible reasons recover the effect? For a scientific extension, what does the new condition show? End with what the two phases together say about the original finding.
-:::
+The modifications in Phase 2 successfully reduced ceiling effects from 39% to 13% and participants engaged more frequently with AI-generated hints, but addressing these potential limitations did not recover the original effect. I also saw that participants who recieved the Gemini-generated hints did not demonstrate significantly greater learning gains than participants in the Control condition. Their learning gains actually decreased. Several aspects of the experiment did change simultaneously, so I cannot draw conclusions about the relative effectiveness of Gemini and ChatGPT 3.5 alone.
+
+The findings from both phases raise questions about the generalizability of the large learning advantage reported in the original statistics experiment. Although these findings do not establish that AI-generated hints are ineffective, it does tell us that their availability alone may not be sufficient to produce substantial improvements in learning. Future research should further investigate the conditions under which learners benefit from AI-generated instructional support.
 
 # Data and code availability
-
-::: {.callout-tip icon="false"}
-## Guidance
-
-Edit the statement below to match what you are actually sharing. Anonymized data and all code should be public; if something cannot be shared, say what and why.
-:::
 
 The experiment code, the anonymized data, and the code that produces every number in this report are available at <https://github.com/psych251/pardos2024>. The experiment itself can be taken at <https://psych251.github.io/pardos2024/>. The data contain no names, email addresses, IP addresses, or Prolific IDs; the file linking participants to their Prolific IDs is kept privately for payment and is not shared.

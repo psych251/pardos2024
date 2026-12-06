@@ -61,11 +61,13 @@ export const EXPERIMENT = {
     save_full_data_at_end: true,
 
     // From your Prolific study page. Empty = no redirect (pilots, local testing).
-    prolific_completion_code: "CO2XQRNO",
+    // Data collection is finished, so the real codes were removed from the public repository;
+    // set them again only for a new Prolific run.
+    prolific_completion_code: "",
 
     // Phase 2 in-study screening (Prolific "custom screening"): the code Prolific gives for
     // the screened-out path. Empty = no redirect (pilots, local testing).
-    prolific_screenout_code: "C19ZMPTR",
+    prolific_screenout_code: "",
 
     // Contact shown in consent, debrief and the download fallback. The course consent
     // text may only be changed in this address.
