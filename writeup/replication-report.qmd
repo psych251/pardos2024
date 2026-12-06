@@ -740,11 +740,27 @@ keep |>
 ```{r}
 #| label: data-quality
 #| eval: !expr have_data
+# Browser errors (errors.csv) and app crash logs. OATutor reports a crash in its own components
+# as a `site_log` row in trials.csv, not in errors.csv, so both are checked.
+site_logs <- trials |> filter(task == "site_log")
 if (nrow(errors) > 0) {
   errors |> select(any_of(c("at", "trial_index", "message"))) |> head(20) |>
     knitr::kable(caption = "JavaScript errors reported from participants' browsers.")
 } else {
-  message("No errors were reported from participants' browsers.")
+  message("No JavaScript errors were reported in errors.csv.")
+}
+if (nrow(site_logs) > 0) {
+  crash_messages <- unique(na.omit(str_match(site_logs$relevantInformation, '"errorMsg":"([^"]+)"')[, 2]))
+  site_logs |>
+    mutate(condition = factor(condition_labels[condition], levels = condition_labels)) |>
+    group_by(Condition = condition, .drop = FALSE) |>
+    summarise(`Sessions with crash logs` = n_distinct(session_key),
+              `Of these, analysed` = n_distinct(session_key[session_key %in% keep$session_key]),
+              `Log rows` = n(), .groups = "drop") |>
+    knitr::kable(caption = sprintf("App crash logs (site_log rows in trials.csv), by condition. Error message: %s",
+                                   paste(crash_messages, collapse = "; ")))
+} else {
+  message("No app crash logs (site_log rows).")
 }
 ```
 
