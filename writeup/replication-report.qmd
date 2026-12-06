@@ -356,6 +356,8 @@ bind_rows(
 
 The Pardos and Bhandari speaks directly to my research interests examining how different learning experiences can affect both learning and the student learning process. As someone with a background in AI, Education, and psychology, I am interested in the effectiveness of AI-supported learning and whether educational interventions involving AI-generated instructional support can actually improve learning. I am also interested to explore as well the psychological effects that AI assisted learning may have on students. The Pardos and Bhandari paper is relevant because it experimentally compares ChatGPT-generated help, human tutor help, and a control condition. I would like to choose the statistics experiment as it is relevant to my interests as well as the paper claims that the statistics experiment had the clearest contrast: control −7.6%, human +11.1%, ChatGPT +18.8%.
 
+The original study found that ChatGPT-generated instructional help could produce learning gains comparable to those associated with human created hints. The statistics experiment showed a substantial learning advantage for participants receiving ChatGPT-generated hints compared to those in the Control condition.
+
 I will replicate the statistics condition of Pardos and Bhandari using their published materials which comes from the *OpenStax Introductory Statistics* website. I would have the three types of help for the participants (1) The ChatGPT 3.5 worked-solution hints deployed in the original study, as published in the authors' open repository. (2) The hints and content written by human tutors (3) The control group which no help is offered. Participants will answer three background questions regarding their age and prior math experience, and then work through a problem set. The participants will conduct a three-item pre-test, then they will go through a practice problem round, then from there they will retake the same three items as a post-test.
 
 Some challenges that I foresee is the, online participants may on their own use AI tools to answer the test items, so having the integrity of the test takers will be very important. The original model used in the paper (GPT 3.5) is no longer available, I would have to use the original hints verbatim instead of regenerating them. This would keep the replication same but also does limit what we can say about the current models out. I also hope that participants will take their time to do the practice (and read through the hints when applicable). The primary analysis will use linear regression (`score_difference ~ condition`) to examine whether learning gains, calculated as post-test minus pre-test scores, differ across experimental conditions.
@@ -370,7 +372,7 @@ The original sample included 23 participants in the ChatGPT condition, 21 in the
 
 The corresponding gain standard deviations was 28.11 and 33.99 points which yields a standardized mean difference of approximately Cohen’s d = 0.85. A two-sided independent-groups t-test power calculation with α = .05 indicated that 23, 31, and 38 participants per group would be required for 80%, 90%, and 95% power, respectively assuming an effect of this magnitude.
 
-With keeping the class budget in mind, the proposed target recruitment is asample of 23 per group, roughly 69 analysed in total. At that size we would have 80% power for the original effect and about 29% for an effect half its size. A larger target based on the 2.5× original-sample benchmark discussed by [Simonsohn (2015)](https://doi.org/10.1177/0956797614567341) and [Experimentology, Section 10.4](https://experimentology.io/010-sampling.html), would not be possible due to budget constraints as this would lead to 166 participants in total.
+With keeping the class budget in mind, the proposed target recruitment is a sample of 23 per group, roughly 69 analysed in total. At that size we would have 80% power for the original effect and about 29% for an effect half its size. A larger target based on the 2.5× original-sample benchmark discussed by [Simonsohn (2015)](https://doi.org/10.1177/0956797614567341) and [Experimentology, Section 10.4](https://experimentology.io/010-sampling.html), would not be possible due to budget constraints as this would lead to 166 participants in total.
 
 At \$3.33 per participant, compensation for 69 participants is \$305.90, before additional recruitment and applicable Prolific fees.
 
@@ -497,6 +499,8 @@ A total of 73 participants consented to the study. Of these, 69 completed all pr
 Four participants (5.5%) discontinued the study after consenting, and five mobile or tablet users were turned away before consent. Data from the two pilot studies were retained separately and were not included in the main analyses.
 
 The preregistered stopping rule specified at least 69 participants meeting the inclusion criteria, which was achieved. However, the final allocation was unequal across conditions, and the Human Tutor condition included 19 rather than the anticipated 23 participants. This resulted from random assignment.
+
+The original analysis plan mentioned excluding participants based on the time frame, no additional time-based exclusion was applied. Participants who consented and completed all required experimental items were retained in the analysis.
 
 The primary confirmatory analysis was conducted as planned, using learning gain as the outcome and experimental condition as the predictor.
 
@@ -834,7 +838,11 @@ The exclusion criteria will remain unchanged from Phase 1, however I will requir
 
 ## Methods addendum
 
-A total of 185 participants consented to participate in Phase 2. From these particiapants 101 were screened out because they reported previously taking a statistics course. Of the remaining 84 eligible participants, 69 completed all pre-test, practice, and post-test items. The final sample consisted of 25 participants in the Control condition, 24 in the Human Tutor condition, and 20 in the Gemini condition. As in Phase 1, I excluded pilot data and preview sessions from the main analysis. The primary analysis was conducted using linear regression, with learning gain as the outcome and experimental condition as the predictor.
+A total of 185 participants consented to participate in Phase 2. From these particiapants 101 were screened out because they reported previously taking a statistics course. Of the remaining 84 eligible participants, 69 completed all pre-test, practice, and post-test items. The final sample consisted of 25 participants in the Control condition, 24 in the Human Tutor condition, and 20 in the Gemini condition. As in Phase 1, I excluded pilot data and preview sessions from the main analysis. The analysis plan mentioned requiring participants to open at least one hint, the reported analysis retained all eligible participants who completed the experiment, regardless of their hint usage.
+
+I also introduced an unscored question before the pre-test to familiarize participants with entering numerical answers.
+
+The primary analysis was conducted using linear regression, with learning gain as the outcome and experimental condition as the predictor.
 
 ## Results
 
@@ -1173,7 +1181,7 @@ ggplot(score_means, aes(x = condition, y = score_mean, colour = test, shape = te
 
 As shown in the Key statistics table and the comparison study, the original study found a learning advantage of 26.4 percentage points (PP) for the ChatGPT condition relative to the Control condition. In my Phase 1 we can see that I produced an estimated effect of −4.1 PP, and my Phase 2 produced an estimated effect of −1.0 PP. We can see that neither phase replicated the original finding. What I did not expect is that Phase 2 produced a more precise estimate, with the 95% confidence interval half-width decreasing from 15.4 to 12.6 percentage points, despite having the same total sample size.
 
-The modifications in Phase 2 successfully reduced ceiling effects from 39% to 13% and participants engaged more frequently with AI-generated hints, but addressing these potential limitations did not recover the original effect. I also saw that participants who recieved the Gemini-generated hints did not demonstrate significantly greater learning gains than participants in the Control condition. Their learning gains actually decreased. Several aspects of the experiment did change simultaneously, so I cannot draw conclusions about the relative effectiveness of Gemini and ChatGPT 3.5 alone.
+The modifications in Phase 2 successfully reduced ceiling effects from 39% to 13% and participants engaged more frequently with AI-generated hints, but addressing these potential limitations did not recover the original effect. I also saw that participants who recieved the Gemini-generated hints did not demonstrate significantly greater learning gains than participants in the Control condition. The learning gains from Gemini - Control was actually decreased. Several aspects of the experiment did change simultaneously, so I cannot draw conclusions about the relative effectiveness of Gemini and ChatGPT 3.5 alone.
 
 The findings from both phases raise questions about the generalizability of the large learning advantage reported in the original statistics experiment. Although these findings do not establish that AI-generated hints are ineffective, it does tell us that their availability alone may not be sufficient to produce substantial improvements in learning. Future research should further investigate the conditions under which learners benefit from AI-generated instructional support.
 
